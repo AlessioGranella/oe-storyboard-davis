@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Storyboard Davis Cup Finals 2026</title>
+
+<style>
+/* ── Font ─────────────────────────────────────────────────────────────── */
+@font-face{font-family:"Hedvig Letters Serif";src:url("assets/fonts/HedvigLettersSerif-18pt-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/fonts/AtkinsonHyperlegibleNext-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("assets/fonts/AtkinsonHyperlegibleMono-VariableFont_wght.ttf") format("truetype");font-weight:200 800;font-display:swap}
+
+/* ── Token OE ─────────────────────────────────────────────────────────── */
+:root{
+  --bluette-050:#EFE5FF;
+  --bluette-700:#4400B3;
+  --bluette-800:#340088;
+  --bluette-900:#270065;
+  --bluette-950:#13012F;
+  --lime-400:#B9FF69;
+  --white:#FFFFFF;
+  --black:#000000;
+  --gray-100:#F1F1F1;
+  --gray-300:#D2D2D2;
+  --gray-500:#999999;
+  --gray-600:#6E6E6E;
+  --gray-700:#545454;
+
+  --serif:"Hedvig Letters Serif",Georgia,serif;
+  --sans:"Atkinson Hyperlegible Next",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  --max:1440px;
+  --pad:40px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+
+body{
+  background:var(--white);color:var(--black);
+  font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.masthead{background:var(--bluette-700);color:var(--white);padding:64px 0 56px}
+.masthead .wrap{display:flex;flex-direction:column;gap:28px}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.14em;color:var(--lime-400);
+}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-.01em;max-width:20ch;font-variant-ligatures:no-common-ligatures}
+.sub{font-size:17px;line-height:1.5;max-width:62ch;color:rgba(255,255,255,.86)}
+
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28);margin-top:6px;
+}
+.meta div{background:var(--bluette-700);padding:16px 18px}
+.meta dt{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:rgba(255,255,255,.62);margin-bottom:6px;
+}
+.meta dd{font-size:15px;line-height:1.35}
+
+/* ── Animatic + linea dei tempi ───────────────────────────────────────── */
+.hero{background:var(--black);color:var(--white);padding:56px 0 64px}
+.hero .wrap{display:flex;flex-direction:column;gap:22px}
+.hero h2{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--lime-400);
+}
+.hero .player{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:40px;align-items:end}
+@media (max-width:900px){.hero .player{grid-template-columns:1fr}.hero .player .frame{max-width:380px}}
+.hero .caption{font-size:14px;color:rgba(255,255,255,.66);max-width:86ch}
+.hero .caption strong{color:rgba(255,255,255,.92)}
+
+.tl{position:relative;display:flex;height:76px;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.tl .seg{position:relative;border-right:1px solid rgba(255,255,255,.3);padding:10px 10px;overflow:hidden}
+.tl .seg:last-child{border-right:0}
+.tl .seg b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.tl .seg span{display:block;font-size:13px;line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .seg.k{background:var(--bluette-900)}
+.tl .seg.end{background:var(--bluette-700)}
+.tl .hit{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--lime-400);pointer-events:none}
+.tl .hit::after{content:"";position:absolute;top:-6px;left:-5px;width:12px;height:12px;background:var(--lime-400)}
+.tl .head{position:absolute;top:-10px;bottom:-10px;width:2px;background:var(--white);pointer-events:none}
+.ruler{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.5);margin-top:-12px}
+.mix{position:relative;height:52px;border:1px solid rgba(255,255,255,.3);overflow:hidden}
+.mix .lbl{position:absolute;left:10px;top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.mix .band{position:absolute;bottom:0;height:20px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;white-space:nowrap;overflow:hidden}
+.mix .band.dr{background:rgba(255,255,255,.14)}
+.mix .band.bd{background:var(--bluette-800)}
+.mix .band.rf{background:var(--lime-400);color:var(--black)}
+.mix .sn{position:absolute;top:24px;width:2px;height:10px;background:var(--lime-400)}
+
+/* ── Barra strumenti ──────────────────────────────────────────────────── */
+.toolbar{border-bottom:1px solid var(--gray-300);background:var(--white);position:sticky;top:0;z-index:10}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.toolbar .label{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--gray-700);
+}
+.lang{display:flex;gap:24px;margin:0 0 16px}
+.toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;font-size:14px}
+.toggle input{
+  appearance:none;width:17px;height:17px;border:1.5px solid var(--black);
+  background:var(--white);cursor:pointer;flex:none;display:grid;place-content:center;
+}
+.toggle input:checked{background:var(--bluette-700);border-color:var(--bluette-700)}
+.toggle input:checked::after{content:"";width:8px;height:8px;background:var(--lime-400)}
+.toggle input:focus-visible{outline:2px solid var(--bluette-700);outline-offset:2px}
+
+/* ── Griglia frame ────────────────────────────────────────────────────── */
+.board{padding:48px 0 96px}
+.board > .wrap > h2{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--gray-700);margin-bottom:10px;
+}
+.board > .wrap > p.lead{font-size:14px;color:var(--gray-700);max-width:86ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px}
+.beat{display:flex;flex-direction:column}
+
+/* Il frame è il quadro 1080×1920 in scala: dentro c'è un SVG con viewBox 1080×1920,
+   quindi posizioni e corpi sono quelli veri del video. */
+.frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bluette-900);border:1px solid var(--black);container-type:inline-size}
+.frame svg.v,.frame video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#heroFrame{max-width:380px}
+#heroFrame video{object-fit:contain;background:var(--bluette-900)}
+#heroFrame .safe{bottom:40px}
+
+/* timecode */
+.layer{position:absolute;inset:0;z-index:4;padding:4.6cqw 5cqw;pointer-events:none}
+.tc{
+  font-family:var(--mono);font-size:4.6cqw;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--lime-400);
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
+}
+
+/* Aree sicure: 4:5 centrale (brief) e margini dei social 9:16 */
+.safe{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+.show-safe .safe{display:block}
+.safe::before{content:"";position:absolute;left:0;right:0;top:14.84%;bottom:14.84%;outline:1px dashed rgba(185,255,105,.9)}
+.safe::after{
+  content:"AREA 4:5";position:absolute;left:4%;top:14.84%;transform:translateY(-120%);
+  font-family:var(--mono);font-size:3.6cqw;font-weight:600;letter-spacing:.12em;color:var(--lime-400);
+}
+.safe i{position:absolute;inset:7% 6% 13% 6%;outline:1px dashed rgba(255,255,255,.55)}
+
+/* ── Metadati sotto il frame ──────────────────────────────────────────── */
+.info{border-left:1px solid var(--black);padding:16px 0 0 16px;margin-top:16px}
+.info .idx{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--bluette-700);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.chip{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--lime-400);color:var(--black);padding:3px 6px;
+}
+.chip.keep{background:var(--gray-300);color:var(--black)}
+.chip.todo{background:var(--white);color:var(--bluette-700);outline:1px solid var(--bluette-700)}
+.info dl{display:flex;flex-direction:column;gap:11px}
+.info dt{
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:2px;
+}
+.info dd{font-size:14px;line-height:1.45}
+.info dd.prompt{font-size:13px;line-height:1.5;color:var(--gray-700)}
+.info dd.note{font-size:13px;line-height:1.5;color:var(--black)}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+footer{background:var(--black);color:var(--white);padding:56px 0}
+footer .wrap{display:flex;flex-direction:column;gap:18px}
+footer h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2}
+footer h2:not(:first-child){margin-top:22px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;max-width:80ch}
+footer li{font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);padding-left:18px;position:relative}
+footer li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--lime-400)}
+footer li strong{color:var(--white)}
+footer code{font-family:var(--mono);font-size:.9em;color:var(--lime-400)}
+footer .fine{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-top:14px;
+}
+
+@media (max-width:1200px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .tl .seg span{display:none} }
+@media (max-width:640px){
+  :root{--pad:16px}
+  .grid{grid-template-columns:1fr;gap:36px}
+  .frame{max-width:380px}
+  .masthead{padding:44px 0 40px}
+  .tl .seg b{font-size:12px;letter-spacing:0}
+  .tl .seg{padding:8px 4px}
+}
+@media print{
+  .toolbar{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .beat{break-inside:avoid}
+}
+
+/* ── Commento per scena + PDF (come le storyboard di Nitto e Sci) ── */
+.toolbar .who{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.toolbar .who input{font-family:var(--sans);font-size:14px;border:1px solid var(--gray-300);padding:6px 9px;width:200px;background:var(--white)}
+.toolbar .who input:focus{outline:2px solid var(--bluette-700);outline-offset:-1px;border-color:var(--bluette-700)}
+.cmt{margin-top:16px;padding:14px 16px 16px;background:var(--gray-100);display:flex;flex-direction:column;gap:10px}
+.cmt label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-700)}
+.cmt textarea{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--black);background:var(--white);border:1px solid var(--gray-300);padding:9px 11px;width:100%;min-height:88px;resize:vertical}
+.cmt textarea:focus{outline:2px solid var(--bluette-700);outline-offset:-1px;border-color:var(--bluette-700)}
+.cmt .saved{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+.toolbar .pdf-all{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;background:var(--bluette-700);color:var(--white);border:1px solid var(--bluette-700);padding:7px 15px;cursor:pointer;transition:background .14s}
+.toolbar .pdf-all:hover,.toolbar .pdf-all:focus-visible{background:var(--bluette-900);border-color:var(--bluette-900)}
+.toolbar .pdf-all:focus-visible,.toolbar .copy-all:focus-visible,.copy-out button:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.toolbar .copy-all,.copy-out button{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;background:transparent;color:var(--bluette-700);border:1px solid var(--bluette-700);padding:7px 15px;cursor:pointer;transition:background .14s}
+.toolbar .copy-all:hover,.copy-out button:hover{background:var(--bluette-050)}
+.toolbar .copied{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+.copy-out{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--white);border:1px solid var(--black);padding:14px;display:flex;flex-direction:column;gap:10px}
+.copy-out textarea{font-family:var(--sans);font-size:14px;line-height:1.5;height:40vh;width:100%;border:1px solid var(--gray-300);padding:9px 11px}
+.copy-out button{align-self:flex-end}
+.pdf-head,.pdf-note,.pdf-poster{display:none}
+@media print{ .cmt{display:none} }
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body.print-one{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-one .masthead,body.print-one .hero,body.print-one footer,body.print-one .board > .wrap > h2,
+  body.print-one .board > .wrap > p.lead,body.print-one .beat:not(.printing){display:none!important}
+  body.print-one .wrap{padding:0;max-width:none}
+  body.print-one .board{padding:0}
+  body.print-one .grid{display:block}
+  body.print-one .frame{width:72mm;max-width:72mm}
+  body.print-one .frame .safe{display:none}
+  body.print-one .printing .frame video{display:none}
+  body.print-one .printing .pdf-poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  body.print-one .pdf-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--black);padding-bottom:8px;margin-bottom:12px;font-family:var(--mono);font-size:9pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  body.print-one .pdf-head b{color:var(--bluette-700)}
+  body.print-one .info{margin-top:10px;padding-top:10px}
+  body.print-one .info dd{font-size:9.5pt}
+  body.print-one .beat.printing:not(.pdf-first){break-before:page}
+  body.print-one .pdf-note{display:block;margin-top:14px;padding:12px 14px;border-left:3px solid var(--bluette-700);background:var(--bluette-050);break-inside:avoid}
+  body.print-one .pdf-note p:first-child{font-family:var(--mono);font-size:9pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bluette-700);margin-bottom:6px}
+  body.print-one .pdf-note p + p{font-size:11pt;line-height:1.5;white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">OpenEconomics · Storyboard visivo · v1 · animatic</p>
+    <h1>Davis Cup Finals 2026: a chi va il valore sociale</h1>
+    <p class="sub">Mini video LinkedIn sulla valutazione d’impatto sociale ex ante di OpenEconomics per la FITP (deck del 28 novembre 2026). Grammatica «scomposizione»: la pallina diventa un disco da 96,2 mln € di benefici sociali che si spacca in tre spicchi grandi come le quote, e ogni spicchio va a chi riceve il valore: gli spettatori sugli spalti, i turisti a Bologna, gli sportivi al circolo. Poi i tre spicchi tornano insieme in una moneta che si moltiplica: 5,21 € per ogni euro investito.</p>
+    <dl class="meta">
+      <div><dt>Durata</dt><dd>0:21</dd></div>
+      <div><dt>Formato</dt><dd>Verticale 9:16 · 1080×1920 · contenuto nel 4:5 centrale</dd></div>
+      <div><dt>Lingua</dt><dd>Italiano (testo a schermo, funziona muto)</dd></div>
+      <div><dt>Pubblicazione</dt><dd>28 gennaio 2027 · video pronto entro il 21 gennaio</dd></div>
+      <div><dt>Audio</dt><dd>Solo percussioni, niente chitarre (scelta di Alessio al posto della «traccia rock» del brief) · 120 BPM · colpi a 0 · 3 · 7 · 10,5 · 14 s</dd></div>
+      <div><dt>Versione</dt><dd>v1 · 30 dicembre 2026 · animatic: grafica definitiva su viola pieno, girato AI ancora da generare, base musicale provvisoria</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="an-h">
+  <div class="wrap">
+    <h2 id="an-h">Animatic montato</h2>
+    <div class="player">
+      <div class="frame" id="heroFrame">
+        <video id="heroVideo" src="out/video-davis-animatic_v1.mp4" poster="out/scene/hero.jpg" controls playsinline preload="metadata" aria-label="Animatic completo — Davis Cup Finals 2026"></video>
+        <div class="safe"><i></i></div>
+      </div>
+      <p class="caption">0:21 · 1080×1920 · 30 fps · audio a <strong>−14,5 LUFS</strong>. È il video vero senza il girato: grafica, testi, tempi e colpi sono quelli definitivi del brief; sotto ogni scena andrà una clip AI di tennis in duotone viola (prompt nelle schede), con il bollino «AI» in alto a sinistra. Il render rimonta tutto da solo appena le cinque clip sono in <code>assets/clips</code>. La base musicale è provvisoria: la traccia di percussioni del Taekwondo portata a 120 BPM.</p>
+    </div>
+    <h2>Tempi, scene e colpi</h2>
+    <div class="tl" id="tl" role="img" aria-label="Linea dei tempi su 21 s: lo squalo, spettatori, turisti, sportivi, 5,21 euro, chiusura.">
+      <div class="seg k" style="flex:3"><b>0–3</b><span>Colpo · 96,2 mln €</span></div>
+      <div class="seg k" style="flex:4"><b>3–7</b><span>Spettatori 57%</span></div>
+      <div class="seg k" style="flex:3.5"><b>7–10,5</b><span>Turisti · Bologna</span></div>
+      <div class="seg k" style="flex:3.5"><b>10,5–14</b><span>Sportivi · circolo</span></div>
+      <div class="seg k" style="flex:4"><b>14–18</b><span>5,21 €</span></div>
+      <div class="seg end" style="flex:3"><b>18–21</b><span>Call to action · logo</span></div>
+      <i class="head" id="tlHead" style="left:0"></i>
+    </div>
+    <div class="ruler" aria-hidden="true"><span>0 s</span><span>3</span><span>7</span><span>10,5</span><span>14</span><span>18</span><span>21</span></div>
+    <div class="mix" id="mix" aria-label="Traccia audio">
+      <span class="lbl">Audio</span>
+      <span class="band dr" style="left:0;width:85.71%">Percussioni piene · racchetta · colpi di taiko sui cambi di scena</span>
+      <span class="band bd" style="left:85.71%;width:14.29%">Sfuma</span>
+    </div>
+    <p class="caption">I quadratini lime sono i colpi: racchetta a 0,0 s, taiko sul disco (3,0), su Bologna (7,0), sul campo (10,5) e colpo finale sul 5,21 (14,0); colpi leggeri sulle tre icone di Bologna e sul rimbalzo dello spicchio. Clicca sulla linea per spostarti nel video.</p>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="label">Vista</span>
+    <label class="toggle"><input type="checkbox" id="animToggle" checked> Anima i frame</label>
+    <label class="toggle"><input type="checkbox" id="safeToggle"> Mostra area 4:5 e margini social</label>
+    <label class="who">Il tuo nome <input type="text" id="whoName" autocomplete="name" placeholder="per firmare i commenti"></label>
+    <button type="button" class="pdf-all" id="pdfAll">Scarica PDF dei commenti</button>
+    <button type="button" class="copy-all" id="copyAll">Copia il testo</button>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="board">
+  <div class="wrap">
+    <h2>Scena per scena</h2>
+    <p class="lead">Ogni frame è il pezzo vero dell’animatic, in loop (con «Anima i frame» spento resta sul primo fotogramma). Testi, numeri e fonte sono quelli del brief, alla lettera: tre numeri in tutto (96,2 mln €, 57%, 5,21 €), turisti e sportivi solo come etichette e grandezza degli spicchi. Sotto ogni scena c’è lo spazio per il commento: resta salvato nel browser e si raccoglie con «Scarica PDF dei commenti» o «Copia il testo».</p>
+    <div class="grid" id="grid">
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s1.mp4" poster="out/scene/s1.jpg" muted loop playsinline preload="none" aria-label="Lo squalo: il colpo e 96,2 milioni"></video>
+          <div class="layer"><span class="tc">0:00 – 0:03</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 01 · Lo squalo <span class="chip">Grafica + clip AI</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>DAVIS CUP FINALS 2026 / BOLOGNA (da 0,15 s) · <strong>96,2 mln €</strong> / BENEFICI SOCIALI (da 0,8 s, il contatore arriva a 96,2 a 1,5 s) · in basso a destra la fonte · bollino AI in alto a sinistra, logo FITP in alto a destra</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Dal primo fotogramma il colpo: nessun titolo statico, nessun logo prima del tennis. Titolo in Atkinson Mono lime in alto nel 4:5; il numero in Hedvig bianco sale velocissimo, l’etichetta c’è dal primo istante. Nell’animatic la pallina lime arriva verso la camera con un’onda d’urto; nel video sarà il girato.</dd></div>
+            <div><dt>Girato previsto</dt><dd class="prompt"><strong>01-colpo-arena</strong> · dal basso, primo piano: una racchetta colpisce la pallina nel primo mezzo secondo, la pallina esplode verso la camera; dietro, spalti pieni con grandi tricolori, luci da arena indoor, campo blu. Solo braccio e racchetta, nessun volto, nessun marchio.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Colpo di racchetta secco a 0,0 s, base di percussioni piena dal primo frame.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">96,2 mln € di benefici sociali, stima ex ante 2026 (deck OE per FITP, 28/11/2026).</dd></div>
+            
+          </dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s2.mp4" poster="out/scene/s2.jpg" muted loop playsinline preload="none" aria-label="Il disco si spacca, 57 per cento agli spettatori"></video>
+          <div class="layer"><span class="tc">0:03 – 0:07</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 02 · A chi guarda <span class="chip">Grafica + clip AI</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>96,2 mln € BENEFICI SOCIALI piccolo in alto (resta fino a 14 s) · <strong>57%</strong> / SPETTATORI</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Sul colpo dei 3,0 s la pallina, vista dall’alto, diventa un disco lime e perde le cuciture; il 96,2 sale piccolo in alto. A 3,5 s il disco si spacca in tre spicchi grandi come le quote. Attorno compaiono gli spalti visti dall’alto (file di posti che brulicano); a 4,0 s lo spicchio grande vola sugli spalti e diventa una fascia lime che li accende per il 57% del giro. Gli altri due spicchi restano nel disco, a solo contorno. Il 57% entra in scala, senza contatore.</dd></div>
+            <div><dt>Girato previsto</dt><dd class="prompt"><strong>02-spalti</strong> · arena indoor piena, pubblico in piedi che applaude visto da dietro e dall’alto, tricolori che sventolano, camera che avanza sopra le teste. Nessun volto riconoscibile.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Colpo sul taglio del disco (3,0 s); base piena.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">Spettatori 57% dei benefici sociali (stesso deck).</dd></div>
+            <div><dt>Nota</dt><dd class="note">57 + 26 + 15 = 98%: il 2% che manca è disegnato come lo spazio tra gli spicchi, che quindi restano proporzionali alle quote. Da chiarire con il team studi a chi va quel 2%.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s3.mp4" poster="out/scene/s3.jpg" muted loop playsinline preload="none" aria-label="Il secondo spicchio a Bologna"></video>
+          <div class="layer"><span class="tc">0:07 – 0:10,5</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 03 · Alla città <span class="chip">Grafica + clip AI</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>96,2 mln € BENEFICI SOCIALI piccolo in alto · TURISTI (nessun numero)</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Gli spalti si spengono, lo spicchio del 26% esce dall’arena e si posa al centro di Bologna: si disegna il perimetro dei viali in viola chiaro, le vie che partono dal centro e la ferrovia a nord. Sul tempo si accendono in lime la stazione con il treno, un hotel a est, i portici a sud-ovest, ognuno collegato allo spicchio da un filo. Conta la grandezza dello spicchio, non il numero.</dd></div>
+            <div><dt>Girato previsto</dt><dd class="prompt"><strong>03-bologna-portici</strong> · Bologna al tramonto, portici del centro con le volte illuminate, visitatori di spalle con trolley, uno con la sacca da tennis; carrellata lenta sotto gli archi. Nessun volto, nessuna insegna.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Colpo al cambio di scena (7,0 s) e tre colpi leggeri di taiko sulle icone (7,75 · 8,25 · 8,75 s).</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">Turisti 26% (stesso deck; il numero non va a schermo).</dd></div>
+            <div><dt>Nota</dt><dd class="note">La mappa è schematica e indicativa (perimetro dei viali, ferrovia a nord), non una cartografia.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s4.mp4" poster="out/scene/s4.jpg" muted loop playsinline preload="none" aria-label="Il terzo spicchio sul campo del circolo"></video>
+          <div class="layer"><span class="tc">0:10,5 – 0:14</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 04 · Allo sport di base <span class="chip">Grafica + clip AI</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>96,2 mln € BENEFICI SOCIALI piccolo in alto · SPORTIVI (nessun numero)</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Il terzo spicchio, il più piccolo, cade dall’alto su un campo da tennis visto dall’alto (proporzioni reali) e rimbalza nel rettangolo di servizio con un’onda lime. Poi, un battito alla volta, compaiono le palline del minitennis che rimbalzano nel campo: i ragazzi che iniziano a giocare.</dd></div>
+            <div><dt>Girato previsto</dt><dd class="prompt"><strong>04-circolo-minitennis</strong> · circolo italiano su terra rossa, lezione di minitennis: bambini di 7-10 anni di spalle con racchette piccole e palline di gommapiuma, maestro di spalle che lancia dal cesto. Nessun volto riconoscibile.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Colpo al cambio di scena (10,5 s) e rimbalzo dello spicchio sul campo (11,0 s).</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">Sportivi 15% (stesso deck; il numero non va a schermo).</dd></div>
+            
+          </dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s5.mp4" poster="out/scene/s5.jpg" muted loop playsinline preload="none" aria-label="La moneta che si moltiplica, 5,21 euro"></video>
+          <div class="layer"><span class="tc">0:14 – 0:18</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 05 · Ogni euro rende <span class="chip">Grafica + clip AI</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd><strong>5,21 €</strong> / VALORE SOCIALE / PER EURO INVESTITO · in basso a destra la fonte</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Sul colpo finale i tre spicchi tornano al centro e richiudono il disco, che si inclina e diventa una moneta lime. La moneta si moltiplica in una pila di cinque monete, una per mezzo battito; sopra la pila il 5,21 € sale insieme alle monete (secondo e ultimo contatore) e si ferma con un piccolo colpo di scala.</dd></div>
+            <div><dt>Girato previsto</dt><dd class="prompt"><strong>05-palline-cesto</strong> · rallentatore: decine di palline cadono in un cesto metallico su un campo indoor blu e lo riempiono fino a traboccare (eco della pila). Nessuna persona, nessun marchio.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Colpo finale sul 5,21 (14,0 s); base piena fino a 18 s.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">SROI ex ante 5,21 (stesso deck).</dd></div>
+            
+          </dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s6.mp4" poster="out/scene/s6.jpg" muted loop playsinline preload="none" aria-label="Chiusura"></video>
+          <div class="layer"><span class="tc">0:18 – 0:21</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 06 · Chiusura <span class="chip keep">Codino OE</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>Leggi la valutazione completa. · logo OpenEconomics · We measure what really matters</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Viola OE pieno. Entra la call to action in Hedvig bianco, poi il logo esteso OpenEconomics e sotto il codino della serie in Hedvig 54 px. Monogramma, fonte e bollino AI escono; il logo FITP resta in alto a destra fino all’ultimo fotogramma.</dd></div>
+            <div><dt>Girato previsto</dt><dd class="prompt">Nessuno: sotto la chiusura il velo è pieno.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">La traccia sfuma da 18 s fino alla fine.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">—</dd></div>
+            <div><dt>Nota</dt><dd class="note">Call to action senza «link nel primo commento», così il video funziona anche fuori da LinkedIn (brief).</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Note di lettura</h2>
+    <ul>
+      <li><strong>Un solo oggetto che si scompone.</strong> Pallina, disco, tre spicchi, moneta: sono sempre gli stessi tre spicchi lime, che vanno dove arriva il valore e poi tornano insieme. Grammatica diversa da Maratona (linea e zoom geografico), Taekwondo (cambio di scala) e Padel.</li>
+      <li><strong>Tre numeri</strong> in Hedvig bianco con l’unità più piccola, come chiede il brief: 96,2 mln € (contatore), 57% (entrata in scala), 5,21 € (contatore con la pila). Il 96,2 resta piccolo in alto mentre il disco si divide, così non sembra un numero nuovo.</li>
+      <li><strong>Etichette</strong> in Atkinson Mono maiuscolo lime, senza verbi e al massimo sei parole; compaiono insieme al loro numero dal primo istante.</li>
+      <li><strong>Elementi fissi</strong>: logo FITP bianco in alto a destra dal primo all’ultimo fotogramma (standard della serie; il brief lo voleva nel footer); bollino «AI» in alto a sinistra; monogramma OE in basso a sinistra; «Fonte: OpenEconomics per FITP, stima ex ante 2026» in basso a destra nelle scene con dati. Tutto dentro il 4:5 centrale.</li>
+      <li><strong>Girato</strong>: cinque clip AI (Seedance 2.5, Magnific, cartella OpenEconomics › «Davis Cup Finals 2026»), una per scena e tutte diverse, in duotone Bluette al 72% sopra l’originale desaturato, sotto un velo viola leggero nei primi 3 s (si deve vedere il colpo) e più pieno sotto la grafica. Solo braccia, spalle e figure lontane: nessun giocatore riconoscibile, nessun logo Davis Cup.</li>
+      <li><strong>Sorgenti</strong>: grafica in <code>assets/motore.js</code> (stesso codice per storyboard e render: <code>scena-davis.html</code> + <code>render.mjs</code>), tutti i tempi in <code>assets/tempi.js</code>, griglia a 120 BPM; <code>./anteprime.sh</code> taglia le scene.</li>
+    </ul>
+    <h2>Da decidere</h2>
+    <ul>
+      <li><strong>Crediti Magnific per il girato</strong>: con 3.437 crediti non parte nemmeno una clip a 1080p (3.950 l’una); a 720p sono 2.200 l’una. Per le cinque clip servono circa 11.000 crediti a 720p o 19.750 a 1080p.</li>
+      <li><strong>Base musicale</strong>: quella dell’animatic è provvisoria (percussioni del Taekwondo a 120 BPM). Da generare una traccia dedicata, solo percussioni, 120 BPM.</li>
+      <li><strong>Ok FITP a pubblicare i numeri 2026</strong>: nell’hub FITP lo studio è in un percorso privato. Per questo lo storyboard non è ancora online.</li>
+      <li><strong>Logo FITP</strong>: in bozza è il logo del Nitto reso bianco (PNG 371 px); per il definitivo serve il vettoriale ufficiale e la conferma della FITP.</li>
+      <li><strong>Il 2% che manca</strong>: 57 + 26 + 15 = 98%. In bozza è lo spazio tra gli spicchi.</li>
+      <li><strong>Numeri in Hedvig</strong> come chiede il brief (e come Maratona e Taekwondo); la regola dei video OE li vorrebbe in Atkinson Mono lime.</li>
+    </ul>
+    <p class="fine">OpenEconomics · Bluette 900 #270065 · Lime #B9FF69 · Hedvig Letters Serif + Atkinson Hyperlegible</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T = 21;
+  /* colpi: racchetta · disco · Bologna · campo · 5,21 (assets/tempi.js) */
+  var HITS = [0, 3, 7, 10.5, 14];
+  var tl = document.getElementById('tl'), mix = document.getElementById('mix'), head = document.getElementById('tlHead');
+  HITS.forEach(function(h){
+    var i = document.createElement('i'); i.className = 'hit'; i.style.left = (h / T * 100) + '%'; tl.appendChild(i);
+    var s = document.createElement('i'); s.className = 'sn'; s.style.left = (h / T * 100) + '%'; mix.appendChild(s);
+  });
+  var hv = document.getElementById('heroVideo');
+  hv.addEventListener('timeupdate', function(){ head.style.left = (hv.currentTime / T * 100) + '%'; });
+  tl.addEventListener('click', function(e){
+    var r = this.getBoundingClientRect(); hv.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * T; hv.play();
+  });
+  document.getElementById('safeToggle').addEventListener('change', function(e){
+    document.body.classList.toggle('show-safe', e.target.checked);
+  });
+  var animOn = true;
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.beat .frame video'));
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var v = entry.target;
+      if (entry.isIntersecting && animOn){
+        if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+        v.play().catch(function(){});
+      } else { v.pause(); }
+    });
+  }, { rootMargin: '100px', threshold: 0.25 });
+  videos.forEach(function(v){ io.observe(v); });
+  document.getElementById('animToggle').addEventListener('change', function(e){
+    animOn = e.target.checked;
+    videos.forEach(function(v){
+      if (!animOn){ v.pause(); v.currentTime = 0; return; }
+      var r = v.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0){
+        if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+        v.play().catch(function(){});
+      }
+    });
+  });
+})();
+
+/* ── Commenti: uno per scena, salvati nel browser di chi scrive; «Scarica PDF» li raccoglie tutti ── */
+(function(){
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+    set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  };
+  var PFX = 'oe-dcf:';
+  var who = document.getElementById('whoName');
+  who.value = store.get(PFX + 'nome');
+  who.addEventListener('input', function(){ store.set(PFX + 'nome', who.value.trim()); });
+  var today = function(){ return new Date().toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); };
+  var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
+  var sceneTitle = function(beat){ return beat.querySelector('.info .idx').firstChild.textContent.trim(); };
+  var copied = document.getElementById('copied');
+
+  beats.forEach(function(beat, i){
+    var short = sceneTitle(beat).split('·')[0].trim();
+    var key = PFX + 'scena-' + i, id = 'cmt-' + i;
+    var box = document.createElement('div'); box.className = 'cmt';
+    box.innerHTML = '<label for="' + id + '">Commento · ' + short + '</label>' +
+      '<textarea id="' + id + '" placeholder="Scrivi qui cosa cambiare in questa scena"></textarea>' +
+      '<span class="saved" aria-live="polite"></span>';
+    beat.appendChild(box);
+    var ta = box.querySelector('textarea'), saved = box.querySelector('.saved');
+    ta.value = store.get(key);
+    if (ta.value) saved.textContent = 'Salvato in questo browser';
+    ta.addEventListener('input', function(){
+      saved.textContent = store.set(key, ta.value) ? 'Salvato in questo browser' : 'Non salvato: scarica il PDF prima di chiudere';
+    });
+  });
+  var commented = function(){
+    return beats.filter(function(beat){ return beat.querySelector('.cmt textarea').value.trim(); });
+  };
+
+  document.getElementById('pdfAll').addEventListener('click', function(){
+    var list = commented();
+    if (!list.length){ copied.textContent = 'Nessun commento da scaricare'; return; }
+    var name = who.value.trim(), added = [], waits = [];
+    list.forEach(function(beat, n){
+      var head = document.createElement('div'); head.className = 'pdf-head';
+      head.innerHTML = '<span></span><span><b></b></span>';
+      head.firstChild.textContent = 'Storyboard Davis Cup Finals 2026 · commenti' + (name ? ' di ' + name : '') + ' · ' + today();
+      head.querySelector('b').textContent = sceneTitle(beat) + ' · ' + (n + 1) + '/' + list.length;
+      var note = document.createElement('div'); note.className = 'pdf-note';
+      note.innerHTML = '<p>Commento</p><p></p>';
+      note.lastChild.textContent = beat.querySelector('.cmt textarea').value.trim();
+      beat.insertBefore(head, beat.firstChild); beat.appendChild(note);
+      added.push(head, note);
+      var v = beat.querySelector('.frame video');
+      if (v){
+        v.pause();
+        var img = document.createElement('img'); img.className = 'pdf-poster'; img.alt = '';
+        img.src = v.getAttribute('poster'); v.parentNode.insertBefore(img, v.nextSibling);
+        added.push(img); if (img.decode) waits.push(img.decode().catch(function(){}));
+      }
+      beat.classList.add('printing'); if (n === 0) beat.classList.add('pdf-first');
+    });
+    var oldTitle = document.title;
+    document.title = 'DCF-storyboard-commenti' + (name ? '-' + name.replace(/\s+/g, '-') : '');
+    document.body.classList.add('print-one');
+    var done = function(){
+      window.removeEventListener('afterprint', done);
+      document.body.classList.remove('print-one');
+      list.forEach(function(beat){ beat.classList.remove('printing', 'pdf-first'); });
+      added.forEach(function(n){ n.remove(); });
+      document.title = oldTitle;
+    };
+    window.addEventListener('afterprint', done);
+    Promise.all(waits).then(function(){ window.print(); });
+  });
+
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var name = who.value.trim(), parts = commented().map(function(beat){
+      return sceneTitle(beat) + '\n' + beat.querySelector('.cmt textarea').value.trim();
+    });
+    if (!parts.length){ copied.textContent = 'Nessun commento da copiare'; return; }
+    var text = 'Storyboard Davis Cup Finals 2026 · commenti' + (name ? ' di ' + name : '') + ' · ' + today() +
+      '\n' + location.href.split('#')[0] + '\n\n' + parts.join('\n\n');
+    var fallback = function(){
+      var old = document.querySelector('.copy-out'); if (old) old.remove();
+      var p = document.createElement('div'); p.className = 'copy-out';
+      p.innerHTML = '<textarea readonly aria-label="Testo dei commenti"></textarea><button type="button">Chiudi</button>';
+      p.querySelector('textarea').value = text;
+      p.querySelector('button').addEventListener('click', function(){ p.remove(); });
+      document.body.appendChild(p); p.querySelector('textarea').select();
+      copied.textContent = 'Seleziona e copia il testo';
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        copied.textContent = parts.length + (parts.length === 1 ? ' commento copiato' : ' commenti copiati');
+      }, fallback);
+    } else fallback();
+  });
+})();
+</script>
+
+</body>
+</html>
